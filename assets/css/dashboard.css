@@ -1,0 +1,540 @@
+/* Codereyes Mobile Shop Manager — dashboard (KPIs, charts, lists). Uses tokens from admin.css. */
+
+/* ---------- Day heading ---------- */
+
+.cmshop-dayhead {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: end;
+	justify-content: space-between;
+	margin: 8px 0 24px;
+}
+
+.cmshop-wrap .cmshop-dayhead h1 {
+	margin: 0;
+	padding: 0;
+	color: var(--cmshop-ink);
+	font-size: clamp(26px, 2.6vw, 36px);
+	font-weight: 650;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.cmshop-dayhead p {
+	margin: 6px 0 0;
+	color: var(--cmshop-muted);
+	font-size: 14px;
+}
+
+.cmshop-dayhead__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+/* ---------- Today: the one dark surface on the page ---------- */
+
+.cmshop-today {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+	gap: 32px 56px;
+	margin-bottom: 20px;
+	padding: 36px 40px;
+	border-radius: 24px;
+	background: linear-gradient(200deg, #1b3a5c 0%, var(--cmshop-night) 62%);
+	color: #fff;
+}
+
+.cmshop-today h2 {
+	margin: 0;
+	color: #b4c2d6;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.cmshop-today__total {
+	margin: 6px 0 0;
+	font-size: clamp(38px, 4.4vw, 64px);
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.045em;
+	line-height: 1.05;
+	overflow-wrap: anywhere;
+}
+
+.cmshop-today__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: center;
+	margin: 12px 0 0;
+	color: #b4c2d6;
+	font-size: 14px;
+}
+
+.cmshop-today__rows {
+	margin: 28px 0 0;
+}
+
+.cmshop-today__rows > div {
+	display: flex;
+	gap: 16px;
+	align-items: baseline;
+	justify-content: space-between;
+	padding: 13px 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.cmshop-today__rows dt {
+	color: #b4c2d6;
+	font-size: 14px;
+}
+
+.cmshop-today__rows dd {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.cmshop-today__rows small {
+	display: block;
+	margin-top: 2px;
+	color: #9fb0c8;
+	font-size: 12.5px;
+	font-weight: 400;
+}
+
+.cmshop-today__rows a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: rgba(255, 255, 255, 0.4);
+	text-underline-offset: 4px;
+}
+
+.cmshop-today__rows a:hover {
+	text-decoration-color: currentColor;
+}
+
+.cmshop-today__rows a:focus-visible {
+	border-radius: 4px;
+	box-shadow: 0 0 0 2px #2dd4bf;
+	outline: 2px solid transparent;
+}
+
+.cmshop-today__rows .is-owed dd {
+	color: #fcd34d;
+}
+
+.cmshop-today__chart {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.cmshop-today__chart .cmshop-panel__head p,
+.cmshop-today__chart .cmshop-legend {
+	color: #b4c2d6;
+}
+
+.cmshop-today__chart .cmshop-bars {
+	flex: 1;
+	min-height: 210px;
+	border-color: rgba(255, 255, 255, 0.2);
+	background: none;
+}
+
+.cmshop-today__chart :is(.cmshop-bars__total, .cmshop-legend__dot--total) {
+	background: #4b6b8c;
+}
+
+.cmshop-today__chart :is(.cmshop-bars__profit, .cmshop-legend__dot--profit) {
+	background: #2dd4bf;
+}
+
+.cmshop-today__chart .cmshop-bars__label {
+	color: #9fb0c8;
+}
+
+.cmshop-today__empty {
+	margin: auto;
+	color: #b4c2d6;
+}
+
+.cmshop-today--staff .cmshop-today__rows {
+	margin: 0;
+}
+
+.cmshop-today--staff .cmshop-today__rows > div:first-child {
+	border-top: 0;
+}
+
+.cmshop-today .cmshop-delta--up {
+	background: rgba(45, 212, 191, 0.18);
+	color: #5eead4;
+}
+
+.cmshop-today .cmshop-delta--down {
+	background: rgba(248, 113, 113, 0.2);
+	color: #fecaca;
+}
+
+.cmshop-delta {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	padding: 1px 8px 1px 4px;
+	border-radius: 999px;
+	font-weight: 600;
+}
+
+.cmshop-delta .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.cmshop-delta--up {
+	background: var(--cmshop-accent-soft);
+	color: var(--cmshop-accent-ink);
+}
+
+.cmshop-delta--down {
+	background: var(--cmshop-danger-soft);
+	color: var(--cmshop-danger);
+}
+
+/* ---------- Panels ---------- */
+
+.cmshop-dash-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.cmshop-dash-grid--even {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cmshop-dashboard .cmshop-panel {
+	margin: 0;
+}
+
+.cmshop-panel__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-bottom: 14px;
+}
+
+.cmshop-panel__head h2 {
+	margin: 0;
+	font-size: 14px;
+}
+
+.cmshop-panel__head p {
+	margin: 0;
+	color: var(--cmshop-muted);
+	font-size: 12.5px;
+}
+
+/* ---------- 30-day bar chart ---------- */
+
+.cmshop-bars {
+	display: grid;
+	grid-template-columns: repeat(30, minmax(0, 1fr));
+	gap: 4px;
+	align-items: end;
+	height: 190px;
+	margin: 0 0 26px;
+	padding: 0 0 0;
+	border-bottom: 1px solid var(--cmshop-line);
+	background: repeating-linear-gradient(to top, transparent 0, transparent 47px, var(--cmshop-line) 47px, var(--cmshop-line) 48px);
+	list-style: none;
+}
+
+.cmshop-bars li {
+	position: relative;
+	height: 100%;
+	margin: 0;
+}
+
+.cmshop-bars__total,
+.cmshop-bars__profit {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	min-height: 0;
+	border-radius: 4px 4px 0 0;
+}
+
+.cmshop-bars__total {
+	background: #9fe1cb;
+	transition: opacity 150ms ease;
+}
+
+.cmshop-bars__profit {
+	right: 22%;
+	left: 22%;
+	background: var(--cmshop-accent-strong);
+}
+
+.cmshop-bars li:hover .cmshop-bars__total {
+	opacity: 0.75;
+}
+
+.cmshop-bars__label {
+	position: absolute;
+	bottom: -22px;
+	left: 50%;
+	color: var(--cmshop-faint);
+	font-size: 11px;
+	white-space: nowrap;
+	transform: translateX(-50%);
+}
+
+.cmshop-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	margin: 0;
+	padding: 0;
+	color: var(--cmshop-muted);
+	font-size: 12px;
+	list-style: none;
+}
+
+.cmshop-legend__dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+	border-radius: 3px;
+	vertical-align: -1px;
+}
+
+.cmshop-legend__dot--total {
+	background: #9fe1cb;
+}
+
+.cmshop-legend__dot--profit {
+	background: var(--cmshop-accent-strong);
+}
+
+/* ---------- Payment donut ---------- */
+
+.cmshop-donut {
+	display: grid;
+	place-items: center;
+	width: 150px;
+	height: 150px;
+	margin: 4px auto 18px;
+	border-radius: 50%;
+}
+
+.cmshop-donut span {
+	display: grid;
+	place-items: center;
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	background: var(--cmshop-surface);
+	color: var(--cmshop-ink);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.cmshop-donut small {
+	display: block;
+	margin-top: 4px;
+	color: var(--cmshop-muted);
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.cmshop-legend--list {
+	flex-direction: column;
+}
+
+.cmshop-legend--list li {
+	display: flex;
+	align-items: center;
+	margin: 0;
+}
+
+.cmshop-legend--list strong {
+	margin-left: auto;
+	color: var(--cmshop-ink);
+}
+
+/* ---------- Lists ---------- */
+
+.cmshop-rank,
+.cmshop-list,
+.cmshop-tasks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cmshop-rank {
+	counter-reset: cmshop-rank;
+}
+
+.cmshop-rank li {
+	display: grid;
+	position: relative;
+	grid-template-columns: 22px minmax(0, 1fr) auto;
+	gap: 8px;
+	align-items: center;
+	margin: 0 0 10px;
+	padding-bottom: 8px;
+	counter-increment: cmshop-rank;
+}
+
+.cmshop-rank li::before {
+	color: var(--cmshop-faint);
+	font-weight: 700;
+	content: counter(cmshop-rank);
+}
+
+.cmshop-rank__name {
+	overflow: hidden;
+	color: var(--cmshop-ink);
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cmshop-rank__qty {
+	color: var(--cmshop-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.cmshop-rank__bar {
+	position: absolute;
+	bottom: 0;
+	left: 30px;
+	max-width: calc(100% - 30px);
+	height: 4px;
+	border-radius: 4px;
+	background: var(--cmshop-accent);
+	opacity: 0.55;
+}
+
+.cmshop-list li {
+	display: flex;
+	gap: 8px;
+	justify-content: space-between;
+	margin: 0;
+	padding: 9px 0;
+	border-bottom: 1px solid var(--cmshop-line);
+}
+
+.cmshop-list li:last-child {
+	border-bottom: 0;
+}
+
+.cmshop-list span {
+	color: var(--cmshop-muted);
+	white-space: nowrap;
+}
+
+.cmshop-tasks__item {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0 0 8px;
+	padding: 10px 12px;
+	border-radius: var(--cmshop-radius-sm);
+	background: var(--cmshop-bg);
+}
+
+.cmshop-tasks__item .dashicons {
+	flex: none;
+	color: var(--cmshop-muted);
+}
+
+.cmshop-tasks__item a {
+	color: var(--cmshop-ink);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.cmshop-tasks__item a:hover {
+	text-decoration: underline;
+}
+
+.cmshop-tasks__item--good {
+	background: var(--cmshop-accent-soft);
+}
+
+.cmshop-tasks__item--good .dashicons {
+	color: var(--cmshop-accent-ink);
+}
+
+.cmshop-tasks__item--info {
+	background: var(--cmshop-info-soft);
+}
+
+.cmshop-tasks__item--info .dashicons {
+	color: var(--cmshop-info);
+}
+
+.cmshop-tasks__item--warn {
+	background: var(--cmshop-warn-soft);
+}
+
+.cmshop-tasks__item--warn .dashicons {
+	color: var(--cmshop-warn);
+}
+
+.cmshop-dashboard .cmshop-queue li.has-jobs span {
+	background: var(--cmshop-accent-strong);
+	color: #fff;
+}
+
+.cmshop-dashboard .widefat {
+	box-shadow: none;
+}
+
+@media (max-width: 1100px) {
+	.cmshop-today,
+	.cmshop-dash-grid,
+	.cmshop-dash-grid--even {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+	.cmshop-today {
+		padding: 24px 20px;
+		border-radius: 18px;
+	}
+
+	.cmshop-dayhead__actions .button {
+		flex: 1 1 auto;
+	}
+
+	.cmshop-bars {
+		gap: 2px;
+		height: 150px;
+	}
+
+	.cmshop-bars__label {
+		font-size: 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cmshop-bars__total {
+		transition: none;
+	}
+}

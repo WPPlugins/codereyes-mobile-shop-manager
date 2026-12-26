@@ -1,0 +1,704 @@
+/* Codereyes Mobile Shop Manager — website parts (shortcodes, blocks, Elementor widgets).
+ * Text inherits the theme; lines and muted text are mixed from the theme's
+ * text colour so the parts sit well on light and dark themes.
+ * Blocks and widgets set --cmshop-accent, --cmshop-radius and --cmshop-columns.
+ */
+
+.cmshop-ui {
+	--cmshop-accent: #0d9488;
+	--cmshop-accent-ink: #fff;
+	--cmshop-radius: 16px;
+	--cmshop-card: #fff;
+	--cmshop-danger: #dc2626;
+	--cmshop-warn: #b45309;
+	--cmshop-line: rgba(15, 23, 42, 0.12);
+	--cmshop-muted: rgba(15, 23, 42, 0.62);
+	--cmshop-tint: rgba(15, 23, 42, 0.04);
+	--cmshop-soft: rgba(13, 148, 136, 0.12);
+	--cmshop-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px -16px rgba(15, 23, 42, 0.28);
+	--cmshop-shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.06), 0 22px 44px -18px rgba(15, 23, 42, 0.38);
+	--cmshop-r-sm: calc(var(--cmshop-radius) * 0.6);
+	--cmshop-fast: 160ms;
+	--cmshop-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	box-sizing: border-box;
+	line-height: 1.5;
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.cmshop-ui {
+		--cmshop-line: color-mix(in srgb, currentColor 13%, transparent);
+		--cmshop-muted: color-mix(in srgb, currentColor 64%, transparent);
+		--cmshop-tint: color-mix(in srgb, currentColor 4%, transparent);
+		--cmshop-soft: color-mix(in srgb, var(--cmshop-accent) 13%, transparent);
+	}
+}
+
+.cmshop-ui *,
+.cmshop-ui *::before,
+.cmshop-ui *::after {
+	box-sizing: inherit;
+}
+
+/* ---------- Shared: panels, fields, buttons, messages ---------- */
+
+.cmshop-panel {
+	padding: clamp(18px, 3vw, 28px);
+	border: 1px solid var(--cmshop-line);
+	border-radius: var(--cmshop-radius);
+	background: var(--cmshop-card);
+	box-shadow: var(--cmshop-shadow);
+	color: #0f172a;
+}
+
+.cmshop-ui label {
+	display: block;
+	margin: 0 0 6px;
+	font-size: 0.9em;
+	font-weight: 600;
+}
+
+.cmshop-ui input[type="text"],
+.cmshop-ui input[type="tel"],
+.cmshop-ui input[type="email"],
+.cmshop-ui input[type="date"],
+.cmshop-ui textarea {
+	width: 100%;
+	min-height: 46px;
+	margin: 0;
+	padding: 11px 14px;
+	border: 1px solid var(--cmshop-line);
+	border-radius: var(--cmshop-r-sm);
+	background: #fff;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+	color: #0f172a;
+	font: inherit;
+	transition: border-color var(--cmshop-fast) ease, box-shadow var(--cmshop-fast) ease;
+}
+
+.cmshop-ui textarea {
+	min-height: 112px;
+	resize: vertical;
+}
+
+.cmshop-ui input:focus,
+.cmshop-ui textarea:focus {
+	border-color: var(--cmshop-accent);
+	outline: none;
+	box-shadow: 0 0 0 4px var(--cmshop-soft);
+}
+
+.cmshop-ui [aria-invalid="true"] {
+	border-color: var(--cmshop-danger);
+}
+
+.cmshop-ui small,
+.cmshop-hint {
+	display: block;
+	margin-top: 6px;
+	color: var(--cmshop-muted);
+	font-size: 0.82em;
+}
+
+.cmshop-ui .cmshop-btn,
+.cmshop-ui button[type="submit"] {
+	display: inline-flex;
+	gap: 8px;
+	justify-content: center;
+	align-items: center;
+	min-height: 46px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: var(--cmshop-r-sm);
+	background: var(--cmshop-accent);
+	box-shadow: 0 8px 18px -10px var(--cmshop-accent);
+	color: var(--cmshop-accent-ink);
+	font: inherit;
+	font-weight: 650;
+	line-height: 1;
+	text-decoration: none !important; /* Themes and the block editor underline links. */
+	cursor: pointer;
+	transition: transform var(--cmshop-fast) var(--cmshop-ease), box-shadow var(--cmshop-fast) ease, opacity var(--cmshop-fast) ease;
+}
+
+.cmshop-ui .cmshop-btn:hover,
+.cmshop-ui button[type="submit"]:hover {
+	box-shadow: 0 12px 22px -10px var(--cmshop-accent);
+	color: var(--cmshop-accent-ink);
+	transform: translateY(-1px);
+}
+
+.cmshop-ui .cmshop-btn:active,
+.cmshop-ui button[type="submit"]:active {
+	transform: translateY(0);
+	opacity: 0.9;
+}
+
+.cmshop-ui .cmshop-btn:focus-visible,
+.cmshop-ui button[type="submit"]:focus-visible,
+.cmshop-ui a:focus-visible {
+	outline: 3px solid var(--cmshop-accent);
+	outline-offset: 3px;
+}
+
+.cmshop-ui .cmshop-btn--ghost {
+	border: 1px solid var(--cmshop-accent);
+	background: transparent;
+	box-shadow: none;
+	color: var(--cmshop-accent);
+}
+
+.cmshop-ui .cmshop-btn--ghost:hover {
+	background: var(--cmshop-soft);
+	box-shadow: none;
+	color: var(--cmshop-accent);
+}
+
+.cmshop-alert {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0 0 18px;
+	padding: 12px 16px;
+	border-radius: var(--cmshop-r-sm);
+	background: rgba(220, 38, 38, 0.08);
+	color: var(--cmshop-danger);
+	font-weight: 600;
+}
+
+.cmshop-alert::before {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--cmshop-danger);
+	color: #fff;
+	font-size: 13px;
+	line-height: 20px;
+	text-align: center;
+	content: "!";
+}
+
+.cmshop-pill {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 3px 11px;
+	border-radius: 999px;
+	background: var(--cmshop-soft);
+	color: var(--cmshop-accent);
+	font-size: 0.78em;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+}
+
+.cmshop-pill--warn {
+	background: rgba(180, 83, 9, 0.12);
+	color: var(--cmshop-warn);
+}
+
+.cmshop-pill--danger {
+	background: rgba(220, 38, 38, 0.1);
+	color: var(--cmshop-danger);
+}
+
+.cmshop-pill--solid {
+	background: var(--cmshop-accent);
+	color: var(--cmshop-accent-ink);
+}
+
+.cmshop-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 12px;
+	margin: 18px 0 0;
+}
+
+.cmshop-facts div {
+	padding: 12px 14px;
+	border-radius: var(--cmshop-r-sm);
+	background: var(--cmshop-tint);
+}
+
+.cmshop-facts dt {
+	color: var(--cmshop-muted);
+	font-size: 0.78em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.cmshop-facts dd {
+	margin: 2px 0 0;
+	font-weight: 700;
+}
+
+.cmshop-note {
+	margin: 18px 0 0;
+	padding: 12px 16px;
+	border-left: 3px solid var(--cmshop-accent);
+	border-radius: 0 var(--cmshop-r-sm) var(--cmshop-r-sm) 0;
+	background: var(--cmshop-soft);
+}
+
+/* ---------- Lookup forms: repair tracker, warranty ---------- */
+
+.cmshop-lookup {
+	max-width: 640px;
+}
+
+.cmshop-lookup__form {
+	display: grid;
+	grid-template-columns: 1fr 1fr auto;
+	gap: 14px;
+	align-items: end;
+}
+
+.cmshop-lookup__form--single {
+	grid-template-columns: 1fr auto;
+}
+
+.cmshop-lookup__form p {
+	margin: 0;
+}
+
+.cmshop-lookup__form input {
+	letter-spacing: 0.06em;
+}
+
+.cmshop-lookup__form small {
+	position: absolute;
+}
+
+.cmshop-lookup__form p:has(small) {
+	position: relative;
+}
+
+.cmshop-lookup__result {
+	margin-top: 26px;
+	animation: cmshop-rise 320ms var(--cmshop-ease) both;
+}
+
+.cmshop-lookup__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	align-items: center;
+	margin: 0;
+	font-size: 1.15em;
+}
+
+/* Status icon for the warranty result. */
+.cmshop-status-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: var(--cmshop-accent);
+	color: var(--cmshop-accent-ink);
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.cmshop-status-icon--bad {
+	background: var(--cmshop-danger);
+	color: #fff;
+}
+
+/* Repair progress: dots joined by a line. */
+.cmshop-steps {
+	display: grid;
+	grid-auto-columns: 1fr;
+	grid-auto-flow: column;
+	margin: 26px 0 6px;
+	padding: 0;
+	list-style: none;
+	counter-reset: cmshop-step;
+}
+
+.cmshop-steps li {
+	position: relative;
+	padding: 34px 4px 0;
+	color: var(--cmshop-muted);
+	font-size: 0.8em;
+	text-align: center;
+	counter-increment: cmshop-step;
+}
+
+.cmshop-steps li::before {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border: 2px solid var(--cmshop-line);
+	border-radius: 50%;
+	background: var(--cmshop-card);
+	font-size: 12px;
+	font-weight: 700;
+	transform: translateX(-50%);
+	content: counter(cmshop-step);
+}
+
+.cmshop-steps li::after {
+	position: absolute;
+	top: 12px;
+	right: 50%;
+	width: 100%;
+	height: 2px;
+	background: var(--cmshop-line);
+	content: "";
+}
+
+.cmshop-steps li:first-child::after {
+	display: none;
+}
+
+.cmshop-steps li.is-done {
+	color: inherit;
+	font-weight: 650;
+}
+
+.cmshop-steps li.is-done::before {
+	border-color: var(--cmshop-accent);
+	background: var(--cmshop-accent);
+	color: var(--cmshop-accent-ink);
+	content: "✓";
+}
+
+.cmshop-steps li.is-done::after {
+	background: var(--cmshop-accent);
+}
+
+.cmshop-steps li.is-current::before {
+	box-shadow: 0 0 0 5px var(--cmshop-soft);
+}
+
+/* ---------- Repair booking ---------- */
+
+.cmshop-booking {
+	max-width: 720px;
+}
+
+.cmshop-booking__grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 16px;
+}
+
+.cmshop-booking__field {
+	margin: 0 0 16px;
+}
+
+.cmshop-booking__field--wide {
+	grid-column: 1 / -1;
+}
+
+.cmshop-booking__optional {
+	color: var(--cmshop-muted);
+	font-weight: 400;
+}
+
+.cmshop-booking__error {
+	display: block;
+	margin-top: 6px;
+	color: var(--cmshop-danger);
+	font-size: 0.85em;
+	font-weight: 600;
+}
+
+/* Hidden from people, visible to form-filling bots. */
+.cmshop-booking__trap {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.cmshop-booking__done {
+	text-align: center;
+	animation: cmshop-rise 320ms var(--cmshop-ease) both;
+}
+
+.cmshop-booking__done .cmshop-status-icon {
+	margin: 0 auto 12px;
+	width: 56px;
+	height: 56px;
+	font-size: 28px;
+}
+
+.cmshop-booking__done h3 {
+	margin: 0 0 4px;
+}
+
+.cmshop-booking__code {
+	display: inline-block;
+	margin: 14px 0;
+	padding: 12px 22px;
+	border: 2px dashed var(--cmshop-accent);
+	border-radius: var(--cmshop-r-sm);
+	background: var(--cmshop-soft);
+	color: var(--cmshop-accent);
+	font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	font-size: 1.7em;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+}
+
+/* ---------- Phones in stock ---------- */
+
+.cmshop-stock__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 20px;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 22px;
+}
+
+.cmshop-segmented {
+	display: inline-flex;
+	margin: 0;
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--cmshop-tint);
+	box-shadow: inset 0 0 0 1px var(--cmshop-line);
+	list-style: none;
+}
+
+.cmshop-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-width: 0;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cmshop-segmented li,
+.cmshop-chips li {
+	margin: 0;
+}
+
+.cmshop-ui .cmshop-segmented a,
+.cmshop-ui .cmshop-chips a {
+	display: inline-block;
+	padding: 7px 16px;
+	border-radius: 999px;
+	color: inherit;
+	font-size: 0.88em;
+	font-weight: 600;
+	text-decoration: none !important; /* Themes and the block editor underline links. */
+	transition: background-color var(--cmshop-fast) ease, color var(--cmshop-fast) ease, box-shadow var(--cmshop-fast) ease;
+}
+
+.cmshop-ui .cmshop-chips a {
+	box-shadow: inset 0 0 0 1px var(--cmshop-line);
+}
+
+.cmshop-ui .cmshop-segmented a:hover,
+.cmshop-ui .cmshop-chips a:hover {
+	background: var(--cmshop-soft);
+}
+
+.cmshop-ui .cmshop-segmented a.is-active,
+.cmshop-ui .cmshop-chips a.is-active {
+	background: var(--cmshop-accent);
+	box-shadow: 0 6px 14px -8px var(--cmshop-accent);
+	color: var(--cmshop-accent-ink);
+}
+
+.cmshop-stock__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 22px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cmshop-stock--cols .cmshop-stock__grid {
+	grid-template-columns: repeat(var(--cmshop-columns), minmax(0, 1fr));
+}
+
+.cmshop-stock__card {
+	display: flex;
+	position: relative;
+	flex-direction: column;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--cmshop-line);
+	border-radius: var(--cmshop-radius);
+	background: var(--cmshop-card);
+	box-shadow: var(--cmshop-shadow);
+	color: #0f172a;
+	transition: transform 240ms var(--cmshop-ease), box-shadow 240ms ease;
+}
+
+.cmshop-stock__card:hover {
+	box-shadow: var(--cmshop-shadow-lift);
+	transform: translateY(-4px);
+}
+
+.cmshop-stock__media {
+	display: grid;
+	position: relative;
+	place-items: center;
+	aspect-ratio: 1;
+	margin: 8px 8px 0;
+	overflow: hidden;
+	border-radius: calc(var(--cmshop-radius) - 6px);
+	background: radial-gradient(circle at 50% 35%, #fff 0%, #f1f5f9 70%, #e2e8f0 100%);
+	color: #94a3b8;
+}
+
+.cmshop-stock__media img {
+	width: 100%;
+	height: 100%;
+	padding: 10%;
+	object-fit: contain;
+	transition: transform 360ms var(--cmshop-ease);
+}
+
+.cmshop-stock__card:hover .cmshop-stock__media img {
+	transform: scale(1.05);
+}
+
+.cmshop-stock__media .cmshop-pill {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.cmshop-stock__media .cmshop-pill--warn {
+	color: var(--cmshop-warn);
+}
+
+.cmshop-stock__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	padding: 14px 18px 18px;
+}
+
+.cmshop-stock__body p {
+	margin: 0;
+}
+
+.cmshop-stock__title {
+	margin: 0;
+	font-size: 1.06em;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+}
+
+.cmshop-stock__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cmshop-stock__meta li {
+	margin: 0;
+}
+
+.cmshop-swatch {
+	display: block;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--swatch, #cbd5e1);
+	box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.2), 0 0 0 2px #fff;
+}
+
+.cmshop-tag {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 6px;
+	background: #f1f5f9;
+	color: #334155;
+	font-size: 0.78em;
+	font-weight: 600;
+}
+
+.cmshop-stock__foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 8px;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-top: auto;
+	padding-top: 6px;
+}
+
+.cmshop-stock__price {
+	white-space: nowrap;
+	font-size: 1.25em;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+}
+
+.cmshop-stock__price small {
+	display: inline;
+	margin: 0 4px 0 0;
+	font-weight: 600;
+}
+
+.cmshop-stock__stock {
+	color: #64748b;
+	font-size: 0.8em;
+	white-space: nowrap;
+}
+
+.cmshop-stock__stock--low {
+	color: var(--cmshop-warn);
+	font-weight: 700;
+}
+
+.cmshop-ui .cmshop-stock__card .cmshop-btn {
+	width: 100%;
+	margin-top: 4px;
+}
+
+/* Whole card is clickable when it links to the product. */
+.cmshop-stock__card .cmshop-stock__link::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.cmshop-stock__pages {
+	display: flex;
+	gap: 14px;
+	justify-content: center;
+	align-items: center;
+	margin-top: 30px;
+	color: var(--cmshop-muted);
+	font-size: 0.9em;
+}
+
+.cmshop-empty {
+	padding: 40px 24px;
+	border: 1px dashed var(--cmshop-line);
+	border-radius: var(--cmshop-radius);
+	color: var(--cmshop-muted);
+	text-align: center;
+}
